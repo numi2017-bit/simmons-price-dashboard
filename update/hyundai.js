@@ -1,0 +1,5 @@
+// 현대몰: 상품 페이지를 브라우저로 열고 페이지가 받는 가격 응답만 읽는다. 사용: node hyundai.js pages.json out.json 제한초
+const {chromium}=require('playwright'),fs=require('fs');const [,,list,outf,sec]=process.argv;
+(async()=>{const T=Date.now(),out=fs.existsSync(outf)?JSON.parse(fs.readFileSync(outf)):{},L=JSON.parse(fs.readFileSync(list)).filter(x=>x.k==='hy'&&!out[x.id]),n=L.length,b=await chromium.launch();
+const w=async()=>{const p=await b.newPage();await p.route(/\.(png|jpe?g|gif|webp|woff2?|mp4)(\?|$)/i,r=>r.abort());while(L.length&&Date.now()-T<sec*1000){const x=L.shift(),q=p.waitForResponse(r=>/maxBnftList/.test(r.url())&&r.url().includes(x.id),{timeout:15000}).then(r=>r.json()).catch(()=>null);await p.goto(x.u,{waitUntil:'commit',timeout:15000}).catch(()=>{});const j=await q;if(j&&j.data)out[x.id]={sellPrc:j.data.sellPrc,aplyDcPrc:j.data.aplyDcPrc};fs.writeFileSync(outf,JSON.stringify(out));await p.waitForTimeout(800)}};
+await Promise.all([w(),w(),w()]);console.log('현대몰',Object.keys(out).length,'이번 대상',n);await b.close()})()
