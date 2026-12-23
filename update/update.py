@@ -14,8 +14,8 @@ def save(n,o):
         f.write('[\n'+',\n'.join(json.dumps(x,ensure_ascii=False) for x in o)+'\n]\n')
 won=lambda v:f'{v:,}원'
 def select(items,k,p):
-    """시몬스 가격 ±10% 안에서 브랜드별 가까운 순 최대 3개"""
-    tl=p*.1;R=[]
+    """시몬스 가격 ±20만 원(800만 원 이상 ±10%) 안에서 브랜드별 가까운 순 최대 3개"""
+    tl=2e5 if p<8e6 else p*.1;R=[]
     for b in range(5):
         L=[(abs((x['l'] if k=='l' else x['d'] or x['l'])-p),n,x) for n,x in enumerate(items) if x['b']==b and (x['l'] if k=='l' else x['d'] or x['l'])]
         R.append([{'n':x['n'],'z':x['z'],'p':x['l'] if k=='l' else x['d'] or x['l'],'st':k=='d' and not x['d'],'r':round(1-x['d']/x['l'],4) if k=='d' and x['d'] and x['l'] else None,'u':x['u']} for a,n,x in sorted((t for t in L if t[0]<=tl),key=lambda t:t[:2])[:3]])
