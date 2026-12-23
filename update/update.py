@@ -94,5 +94,6 @@ def write(items,sim,when=None):
     t=t[:a]+json.dumps(build(items,sim),ensure_ascii=False,separators=(',',':'))+t[a+e:]
     if when is None:when=NOW.strftime('%Y.%m.%d %H:%M')+' · 템퍼·브랜드리스·에이스 헤리츠 등 일부는 2026.12.21~23 조사값'
     t,n=re.subn(r'<footer>가격 (?:조사|확인) .*? · 시몬스와 차이',lambda m:f'<footer>가격 확인 {when} · 시몬스와 차이',t);assert n==1
+    t,n=re.subn(r'(최신가 기준 · <time>)[\d.]+',lambda m:m.group(1)+NOW.strftime('%Y.%m.%d'),t);assert n==1
     open(p,'w',encoding='utf-8').write(t)
 if __name__=='__main__':main()
