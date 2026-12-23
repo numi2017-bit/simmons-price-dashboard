@@ -1,3 +1,6 @@
+plain/
+update/items.json
+update/simmons.json
 update/tmp/
 update/report.md
 __pycache__/

@@ -90,7 +90,7 @@ def main():
     if not done:sys.exit('하나도 읽지 못해 대시보드를 바꾸지 않음')
     save('items.json',items);save('simmons.json',sim);write(items,sim)
 def write(items,sim,when=None):
-    p=os.path.join(H,'..','index.html');t=open(p,encoding='utf-8').read();a=t.index('const D=')+8;_,e=json.JSONDecoder().raw_decode(t[a:])
+    p=os.path.join(H,'..','plain','index.html');t=open(p,encoding='utf-8').read();a=t.index('const D=')+8;_,e=json.JSONDecoder().raw_decode(t[a:])
     t=t[:a]+json.dumps(build(items,sim),ensure_ascii=False,separators=(',',':'))+t[a+e:]
     if when is None:when=NOW.strftime('%Y.%m.%d %H:%M')+' · 템퍼·브랜드리스·에이스 헤리츠 등 일부는 2026.12.21~23 조사값'
     t,n=re.subn(r'<footer>가격 (?:조사|확인) .*? · 시몬스와 차이',lambda m:f'<footer>가격 확인 {when} · 시몬스와 차이',t);assert n==1
